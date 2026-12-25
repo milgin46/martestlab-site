@@ -48,8 +48,11 @@ nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;position:relative}
 .pop{position:absolute;right:0;top:calc(100% + 8px);display:none;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:230px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .pop.on{display:flex}.pop small{color:var(--mute);font-size:12.5px;padding:4px 6px}
 .pop a{justify-content:flex-start}
-@media(max-width:1000px){nav{margin-left:0;width:100%}nav>.b{flex:1 1 auto}}
-@media(max-width:560px){.lm{height:50px}.b{font-size:14px;padding:0 10px}}
+header,nav{flex-wrap:nowrap}
+@media(max-width:1180px){header{gap:10px}.lm{height:46px}nav{gap:5px}nav>.b{font-size:13px;padding:0 10px;gap:6px;min-height:44px}nav>.b svg{width:16px;height:16px}}
+@media(max-width:960px){.lm{height:40px}header{padding:8px 10px}nav>.b{font-size:12px;padding:0 8px;gap:5px}nav>.b svg{width:14px;height:14px}.tf i{font-size:10px}}
+@media(max-width:830px){header{flex-direction:column;align-items:center;gap:8px}.lm{height:46px}nav{margin:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}nav>.b{font-size:13px;padding:0 4px;min-height:42px}nav>.b.tel,nav>.b.wa{grid-column:span 2;order:-1;font-size:14px;min-height:46px}nav>.b svg{width:16px;height:16px}}
+@media(max-width:480px){nav>.b:not(.tel):not(.wa):not(.pop){font-size:12px;gap:4px}nav>.b:not(.tel):not(.wa) svg{width:14px;height:14px}nav>.b.tel,nav>.b.wa{font-size:13.5px}}
 </style>
 <div class="app">
 <header>
@@ -96,7 +99,13 @@ nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;position:relative}
 @media(max-width:700px){.card .lb svg{width:52px;height:52px}.app{height:auto;min-height:100svh}.grid{grid-template-columns:1fr;grid-template-rows:none}.card{min-height:210px}}
 </style>
 <style>
-.card .kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}.card .more{right:auto!important;left:14px}
+.app{height:auto!important;min-height:100svh;align-content:start}
+.grid{--w:max(1040px,calc((100svh - 82px - 3*clamp(8px,1vw,14px) - 132px)*16/9 + 3*clamp(8px,1vw,14px)));width:100%;max-width:var(--w);margin:0 auto;box-sizing:border-box;grid-template-rows:none!important;align-content:start;background:none}
+.card{display:flex;flex-direction:column;min-height:0!important;background:#12171F!important}.card::after{content:none!important}
+.card .kv{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0d1117}
+.card .lb{position:static!important;flex:1;min-height:66px;box-sizing:border-box;padding:9px 14px;gap:12px;text-shadow:none;font-size:clamp(16px,1.35vw,21px)}.card .lb svg{width:46px!important;height:46px!important;border-radius:12px;padding:4px}.card .lb small{font-size:12.5px;margin-top:4px;line-height:1.3}
+@media(max-width:700px){.grid{max-width:none}}
+.card .more{right:auto!important;left:14px}
 /* kartlar düz ve sakin; 3B yalnızca açılan büyük fotoğrafta */
 .card:hover{transform:none}.card:hover img{transform:scale(1.03)}
 .panel.genis{left:50%;top:50%;bottom:auto;width:min(1180px,95vw);max-height:94vh;transform:translate(-50%,-47%);opacity:0;visibility:hidden;border:1px solid var(--line);border-radius:20px;padding:0!important;gap:0!important;transition:opacity .25s,transform .3s}
